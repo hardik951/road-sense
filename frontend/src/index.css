@@ -1,0 +1,33 @@
+:root {
+  --bg: #f5f6f3;
+  --surface: #ffffff;
+  --surface-2: #eceeea;
+  --line: #dcdfd9;
+  --ink: #22272b;
+  --muted: #67707a;
+  --asphalt: #2b3036;
+  --yellow: #f2b705;
+  --yellow-soft: #fdf3cf;
+  --yellow-edge: #e3b928;
+  --sans: 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}

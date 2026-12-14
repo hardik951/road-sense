@@ -1,0 +1,8 @@
+# torch and torchvision are installed separately (CPU build), see the Render build command
+transformers==5.27.1
+timm==1.0.32
+pillow
+numpy
+fastapi==0.168.0
+uvicorn
+python-multipart
