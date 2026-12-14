@@ -29,7 +29,7 @@ if frontend_url:
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_origin_regex=r"https://road-?sense[a-z0-9-]*\.vercel\.app",
+    allow_origin_regex=r"https://roadsense[a-z0-9-]*\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )
