@@ -14,7 +14,7 @@ PERSON_LABEL = "person"
 LIGHT_MAX = 8.0
 MODERATE_MAX = 20.0
 
-# Two vehicle boxes overlapping more than this are treated as the SAME vehicle
+# Two boxes overlapping more than this are treated as the SAME object
 DUPLICATE_IOU = 0.6
 
 # A person with at least this fraction of their box inside a vehicle box is a
@@ -58,7 +58,7 @@ def _expand(box, margin):
 
 
 def remove_duplicates(detections, iou_threshold=DUPLICATE_IOU):
-    """If two boxes cover the same vehicle, keep only the one with the higher score."""
+    """If two boxes cover the same object, keep only the one with the higher score."""
     kept = []
     for d in sorted(detections, key=lambda d: d["score"], reverse=True):
         if all(_iou(d["box"], k["box"]) < iou_threshold for k in kept):
@@ -72,9 +72,10 @@ def analyze(detections):
     Returns vehicles, people, counts, weighted score, congestion level and pedestrian alerts.
     """
     raw_vehicles = [d for d in detections if d["label"] in VEHICLE_WEIGHTS]
-    people = [d for d in detections if d["label"] == PERSON_LABEL]
 
     vehicles = remove_duplicates(raw_vehicles)
+    people = remove_duplicates([d for d in detections if d["label"] == PERSON_LABEL])
+
     vehicle_counts = dict(Counter(d["label"] for d in vehicles))
     score = round(sum(VEHICLE_WEIGHTS[d["label"]] for d in vehicles), 1)
 
